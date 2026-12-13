@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Labyrinth — a timed maze escape</title>
+<meta name="description" content="Cross five procedurally generated stone mazes by lantern light. Find each brass key, watch your explored map fill in, and reach the glowing EXIT gate against the clock.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='6' width='14' height='21' rx='3' fill='%232b2118'/%3E%3Crect x='12' y='10' width='8' height='13' rx='2' fill='%23ffd98a'/%3E%3Cellipse cx='16' cy='17' rx='2.6' ry='4.6' fill='%23ff9a3c'/%3E%3Cpath d='M11 6a5 5 0 0 1 10 0' fill='none' stroke='%232b2118' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: radial-gradient(120% 120% at 50% 30%, #141b38 0%, #070a16 70%);
+    display: grid; place-items: center;
+  }
+  #game {
+    display: block;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    touch-action: none;
+    box-shadow: 0 18px 70px rgba(0,0,0,0.65);
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" aria-label="Lantern Labyrinth: explore five stone mazes by lantern light, find each brass key, fill in your explored map, and reach the glowing EXIT gate before the wisps dim your lantern. Move with WASD or arrow keys, sprint with Shift, or click a corridor to walk there."></canvas>
+<p id="status" role="status" aria-live="polite">Lantern Labyrinth. Press Enter to enter the first maze. Find the brass key, then reach the EXIT gate. The map on the right fills in as you explore; time and steps are counted at the top.</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
